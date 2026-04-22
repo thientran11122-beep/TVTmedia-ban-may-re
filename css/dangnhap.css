@@ -1,0 +1,69 @@
+/* Tối ưu lại toàn bộ nền */
+.login-wrapper {
+    /* Để thấy "trong suốt" ra trang chủ, cách tốt nhất ở trang riêng 
+       là dùng một ảnh nền mờ của chính trang chủ hoặc màu đen mờ.
+    */
+    background: rgba(0, 0, 0, 0.6); /* Màu đen trong suốt 60% */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+
+/* Hiệu ứng kính mờ cho hộp đăng nhập (Glassmorphism) */
+.login-card {
+    background: rgba(255, 255, 255, 0.9); /* Trắng trong suốt 90% */
+    backdrop-filter: blur(10px); /* Làm mờ những gì phía sau hộp */
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 12px; /* Bo góc tròn hơn cho hiện đại */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Giữ nguyên các phần khác */
+.divider {
+    text-align: center;
+    position: relative;
+    border-top: 1px solid #ddd;
+}
+.divider span {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff; /* Nếu card trong suốt, chỗ này nên đổi màu hoặc bỏ nền */
+    padding: 0 15px;
+    color: #999;
+}
+/* Làm cho nền của Modal trong suốt để thấy trang chủ phía sau */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.4) !important; /* Màu đen mờ 40% */
+}
+
+/* Tùy chỉnh nút Đăng nhập màu đỏ rực rỡ */
+.btn-danger {
+    background-color: #ff0000 !important;
+    border-color: #ff0000 !important;
+}
+
+.btn-danger:hover {
+    background-color: #cc0000 !important;
+}
+
+/* Đường kẻ phân cách */
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #ddd;
+    z-index: -1;
+}

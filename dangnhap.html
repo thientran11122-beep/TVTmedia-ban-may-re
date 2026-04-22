@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - TVTmedia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/dangnhap.css">
+    <style>
+        /* Đảm bảo liên kết luôn có thể nhấn được */
+        .login-card a {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #6c757d;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .divider span {
+            padding: 0 10px;
+            font-size: 0.9rem;
+        }
+        .btn-facebook { background-color: #3b5998; color: white; }
+        .btn-google { border: 1px solid #dee2e6; color: #555; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="login-wrapper d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="login-card shadow-lg p-4 bg-white" style="width: 100%; max-width: 400px; border-radius: 15px;">
+            <h3 class="text-center fw-bold mb-4">Đăng nhập</h3>
+            
+            <form id="loginForm">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="emailInput" class="fw-bold small mb-0">Email</label>
+                       <a href="dangki.html" style="position: relative; z-index: 9999; display: inline-block; pointer-events: auto;">Đăng ký</a>
+                    <input type="email" id="emailInput" class="form-control" placeholder="Nhập email của bạn" required>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="passwordInput" class="fw-bold small mb-0">Mật khẩu</label>
+                        <a href="#" class="text-decoration-none small fw-bold text-primary">Quên mật khẩu?</a>
+                    </div>
+                    <input type="password" id="passwordInput" class="form-control" placeholder="Nhập mật khẩu của bạn" required>
+                </div>
+
+                <div class="text-center mb-4">
+                    <button type="submit" id="loginBtn" class="btn btn-primary w-100 fw-bold py-2">Đăng nhập</button>
+                </div>
+
+                <div class="divider mb-4">
+                    <span>Đăng nhập với</span>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button type="button" class="btn btn-facebook w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-facebook fs-5"></i> Facebook
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="button" class="btn btn-google w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-google fs-5"></i> Google
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            // Ngăn chặn form gửi đi theo cách mặc định để xử lý bằng JS
+            e.preventDefault();
+
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            // Kiểm tra đăng nhập
+            if (email === "admin@gmail.com" && password === "123456") {
+                localStorage.setItem('isLoggedIn', 'true');
+                alert("Đăng nhập thành công!");
+                window.location.href = 'TVTMedia.html'; 
+            } else {
+                alert("Email hoặc mật khẩu không chính xác!");
+            }
+        });
+    </script>
+</body>
+</html>

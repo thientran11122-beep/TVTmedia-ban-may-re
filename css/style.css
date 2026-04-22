@@ -1,0 +1,131 @@
+/* =========================================
+   1. ĐỊNH NGHĨA BIẾN & CÀI ĐẶT CHUNG
+   ========================================= */
+:root {
+    --primary-red: #E31B23;
+    --primary-cyan: #78d7e3; /* Màu xanh Cyan thương hiệu TVT Media */
+    --text-dark: #333333;
+    --bg-light: #e3f2fd;    /* Màu xanh nước biển nhạt (Baby Blue) */
+    --bg-input: #ffffff;    /* Ô tìm kiếm màu trắng để dễ nhìn */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    background-color: var(--bg-light) !important; /* Kích hoạt nền xanh nhạt */
+    margin: 0;
+    padding: 0;
+}
+
+/* Xóa chấm đen danh sách */
+ul, li, .nav-item {
+    list-style: none !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* =========================================
+   2. HEADER CHÍNH (STICKY)
+   ========================================= */
+.main-header {
+    background-color: var(--primary-cyan) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    z-index: 1030;
+    position: sticky;
+    top: 0;
+}
+
+/* Chữ và icon trên Header màu Trắng */
+.main-header .nav-item-top,
+.main-header .small,
+.main-header p,
+.main-header i:not(.text-danger),
+.main-header .nav-link {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.main-header .nav-item-top:hover {
+    color: var(--primary-red) !important;
+}
+
+/* =========================================
+   3. Ô TÌM KIẾM (SEARCH)
+   ========================================= */
+.search-container .form-control {
+    border-radius: 10px 0 0 10px !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid #ced4da !important;
+}
+
+.search-container .btn-danger {
+    border-radius: 0 10px 10px 0 !important;
+}
+
+/* Bảng gợi ý */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 9999;
+    border-radius: 0 0 10px 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: none;
+}
+
+.search-container:focus-within .search-suggestions {
+    display: block !important;
+}
+
+/* =========================================
+   4. SẢN PHẨM & THƯƠNG HIỆU
+   ========================================= */
+.product-card {
+    border: none !important;
+    border-radius: 15px !important;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: #ffffff !important; /* Thẻ sản phẩm màu trắng nổi trên nền xanh */
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.product-card .card-img-top {
+    height: 180px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+/* Logo thương hiệu */
+.brand-logos a img {
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.brand-logos a:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Đảm bảo các vùng container không bị màu trắng đè */
+.banner-slider-section, .container, .row {
+    background-color: transparent !important;
+}
+
+/* Responsive cho thiết bị di động */
+@media (max-width: 768px) {
+    .header-icons {
+        margin-top: 10px;
+        justify-content: center !important;
+        gap: 20px;
+    }
+}

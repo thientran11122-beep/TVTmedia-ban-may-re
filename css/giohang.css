@@ -1,0 +1,43 @@
+/* Tạo nền hình ảnh mờ phía sau */
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('../Images/background-camera.jpg'); /* Thay bằng tên ảnh nền của bạn */
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Biến khung giỏ hàng thành màu trắng trong suốt (giống Modal đăng nhập) */
+.container {
+    background: rgba(255, 255, 255, 0.9); /* Độ trong suốt 90% */
+    backdrop-filter: blur(10px); /* Làm mờ nhẹ lớp nền phía sau */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Chỉnh màu sắc các nút cho đồng bộ tông đỏ */
+.text-danger, .btn-danger {
+    background-color: #50f2e5 !important;
+    border: none !important;
+}
+
+.btn-danger:hover {
+    background-color: #eb1b1b !important;
+    transform: translateY(-2px);
+    transition: 0.3s;
+}
+
+/* Làm bảng sản phẩm trông nhẹ nhàng hơn */
+.table {
+    background: transparent;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}

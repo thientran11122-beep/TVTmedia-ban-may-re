@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả tìm kiếm - TVTMedia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background-color: #f4f4f4; font-family: Arial, sans-serif; }
+        .search-container { background: #fff; padding: 30px; border-radius: 15px; margin-top: 20px; border: 1px solid #eee; }
+        .tag-item { 
+            background: #fff; border: 1px solid #ddd; padding: 8px 20px; 
+            border-radius: 25px; font-size: 14px; cursor: pointer; transition: 0.2s;
+        }
+        .tag-item.active { background: #d70018; color: #fff; border-color: #d70018; }
+        .product-card { 
+            background: #fff; border-radius: 12px; padding: 20px; 
+            transition: 0.3s; border: 1px solid #eee; height: 100%; text-align: center;
+        }
+        .product-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .price-new { color: #d70018; font-weight: bold; font-size: 18px; }
+        .badge-custom { position: absolute; top: 10px; left: 10px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p class="mt-4 small text-muted">
+        <a href="TVTmedia.html" class="text-decoration-none text-muted">Trang chủ</a> / Tìm kiếm
+    </p>
+
+    <div class="search-container shadow-sm mb-4">
+        <h6 class="fw-bold mb-3">NHẬP NỘI DUNG TÌM KIẾM</h6>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <input type="text" id="search-input" class="form-control" placeholder="Nhập từ khóa...">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select"><option>Tất cả danh mục</option></select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select"><option>Tất cả thương hiệu</option></select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100 fw-bold" onclick="executeSearch()"><i class="bi bi-search me-2"></i>TÌM KIẾM</button>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="fw-bold mb-4">Kết quả tìm kiếm cho: <span id="keyword-title" class="text-danger">...</span> (<span id="count-text">0</span> sản phẩm)</h5>
+
+    <div class="d-flex gap-2 mb-4 overflow-auto pb-2">
+        <div class="tag-item" id="tag-sony" onclick="changeKey('sony')">Sony</div>
+        <div class="tag-item" id="tag-canon" onclick="changeKey('canon')">Canon</div>
+        <div class="tag-item" id="tag-nikon" onclick="changeKey('nikon')">Nikon</div>
+        <div class="tag-item" id="tag-event" onclick="changeKey('event')">Thiết bị sự kiện</div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-4 g-4" id="product-grid"></div>
+</div>
+
+<script>
+    const database = {
+        "sony": [
+            { name: "Sony Alpha A7 IV (Body Only)", price: "52.990.000đ", img: "Images/sony-a7iv.jpg", tag: "Bán chạy" },
+            { name: "Sony Alpha A7R V", price: "82.000.000đ", img: "Images/sony-a7rv.jpg", tag: "New" },
+            { name: "Sony ZV-E10 Kit 16-50mm", price: "18.900.000đ", img: "Images/zv-e10.jpg", tag: "" },
+            { name: "Sony Alpha A6400 Body", price: "19.500.000đ", img: "Images/a6400.jpg", tag: "" },
+            { name: "Sony Alpha A7S III", price: "74.990.000đ", img: "Images/sony-a7s3.jpg", tag: "Video" },
+            { name: "Sony FE 24-70mm f/2.8 GM II", price: "49.990.000đ", img: "Images/lens-sony-2470.jpg", tag: "Lens" },
+            { name: "Sony Alpha A1 (Flagship)", price: "145.000.000đ", img: "Images/sony-a1.jpg", tag: "Pro" }
+        ],
+        "canon": [
+            { name: "Canon EOS R5 (Body Only)", price: "85.900.000đ", img: "Images/canon-r5.jpg", tag: "Bán chạy" },
+            { name: "Canon EOS R6 Mark II", price: "58.500.000đ", img: "Images/r6ii.jpg", tag: "Hot" },
+            { name: "Canon EOS R7 Kit RF-S 18-150mm", price: "42.000.000đ", img: "Images/r7.jpg", tag: "" },
+            { name: "Canon EOS R10 Body", price: "22.500.000đ", img: "Images/r10.jpg", tag: "New" },
+            { name: "Canon EOS R3 Professional", price: "135.000.000đ", img: "Images/canon-r3.jpg", tag: "Sport" },
+            { name: "Canon RF 50mm f/1.2L USM", price: "55.000.000đ", img: "Images/lens-canon-50.jpg", tag: "" },
+            { name: "Canon EOS RP (Body Only)", price: "21.990.000đ", img: "Images/canon-rp.jpg", tag: "Giá tốt" }
+        ],
+        "nikon": [
+            { name: "Nikon Z9 Body", price: "125.000.000đ", img: "Images/z9.jpg", tag: "Pro" },
+            { name: "Nikon Z8 Body", price: "88.000.000đ", img: "Images/z8.jpg", tag: "Hot" },
+            { name: "Nikon Zfc Kit 16-50mm", price: "24.500.000đ", img: "Images/zfc.jpg", tag: "Retro" },
+            { name: "Nikon Z6 II Body", price: "43.000.000đ", img: "Images/z6ii.jpg", tag: "" }
+        ],
+        "event": [
+            { name: "Loa Hội Trường JBL Professional", price: "12.000.000đ", img: "Images/jbl.jpg", tag: "Sự kiện" },
+            { name: "Đèn Par Led 54 bóng Full Color", price: "1.500.000đ", img: "Images/led54.jpg", tag: "Sân khấu" },
+            { name: "Máy tạo khói 1500W", price: "2.200.000đ", img: "Images/smoke.jpg", tag: "" },
+            { name: "Mixer Yamaha MG12XU", price: "8.500.000đ", img: "Images/yamaha.jpg", tag: "Audio" }
+        ]
+    };
+
+    function render() {
+        const params = new URLSearchParams(window.location.search);
+        let q = params.get('q') || "";
+        q = q.toLowerCase();
+
+        const grid = document.getElementById('product-grid');
+        const title = document.getElementById('keyword-title');
+        const count = document.getElementById('count-text');
+        
+        title.innerText = q.toUpperCase() || "...";
+        document.getElementById('search-input').value = q;
+        
+        document.querySelectorAll('.tag-item').forEach(t => t.classList.remove('active'));
+        if(q) document.getElementById('tag-' + q)?.classList.add('active');
+
+        const products = database[q] || [];
+        count.innerText = products.length;
+        grid.innerHTML = "";
+
+        if (products.length === 0 && q !== "") {
+            grid.innerHTML = "<p class='text-center w-100 py-5 text-muted'>Không tìm thấy sản phẩm phù hợp.</p>";
+        } else {
+            products.forEach(p => {
+                grid.innerHTML += `
+                    <div class="col">
+                        <div class="product-card position-relative shadow-sm">
+                            ${p.tag ? `<span class="badge bg-danger badge-custom">${p.tag}</span>` : ''}
+                            <img src="${p.img}" class="img-fluid mb-3" style="height:180px; object-fit:contain;" onerror="this.src='https://via.placeholder.com/200'">
+                            <p class="product-name fw-bold mb-1" style="font-size: 14px; height: 40px; overflow: hidden;">${p.name}</p>
+                            <p class="price-new mb-0">${p.price}</p>
+                        </div>
+                    </div>`;
+            });
+        }
+    }
+
+    function executeSearch() {
+        const val = document.getElementById('search-input').value.toLowerCase().trim();
+        window.location.href = "timkiem.html?q=" + val;
+    }
+
+    function changeKey(key) {
+        window.location.href = "timkiem.html?q=" + key;
+    }
+
+    window.onload = render;
+
+    document.getElementById('search-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') executeSearch();
+    });
+</script>
+</body>
+</html>
